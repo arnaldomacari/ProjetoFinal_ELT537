@@ -395,23 +395,34 @@ pause(5)
 tempo = simData(:,29);
 
 figure('Name','Posicao')
-subplot(3,1,1), plot(tempo,simData(:,1),'r--',tempo,simData(:,13),'b'), grid
+
+subplot(4,1,1), plot(tempo,simData(:,1),'r--',tempo,simData(:,13),'b'), grid
+title('Posição em X ')
 legend({'$x_d$','$x$'},'Interpreter','latex'), ylabel('x [m]')
-subplot(3,1,2), plot(tempo,simData(:,2),'r--',tempo,simData(:,14),'b'), grid
+
+subplot(4,1,2), plot(tempo,simData(:,2),'r--',tempo,simData(:,14),'b'), grid
+title('Posição em Y ')
 legend({'$y_d$','$y$'},'Interpreter','latex'), ylabel('y [m]')
-subplot(3,1,3), plot(tempo,simData(:,3),'r--',tempo,simData(:,15),'b'), grid
+
+subplot(4,1,3), plot(tempo,simData(:,3),'r--',tempo,simData(:,15),'b'), grid
+title('Posição em Z ')
 legend({'$z_d$','$z$'},'Interpreter','latex'), ylabel('z [m]'), xlabel('tempo [s]')
 
-figure('Name','Orientacao (guinada)')
-plot(tempo,rad2deg(simData(:,6)),'r--',tempo,rad2deg(simData(:,18)),'b'), grid
+subplot(4,1,4),plot(tempo,rad2deg(simData(:,6)),'r--',tempo,rad2deg(simData(:,18)),'b'), grid
+title('Orientacao da camera (guinada) ')
 legend({'$\psi_d$','$\psi$'},'Interpreter','latex')
+
 xlabel('tempo [s]'), ylabel('\psi [graus]'), title('Orientacao da camera')
 
 figure('Name','Sinais de controle')
 subplot(4,1,1), plot(tempo,simData(:,25)), grid, ylabel('u_x'), ylim([-1.1 1.1])
+title('Controle de arfagem (Pitch) gera propulsão em x do drone')
 subplot(4,1,2), plot(tempo,simData(:,26)), grid, ylabel('u_y'), ylim([-1.1 1.1])
+title('Controle de rolagem (Roll) gera propulsão em y do drone')
 subplot(4,1,3), plot(tempo,simData(:,27)), grid, ylabel('u_z'), ylim([-1.1 1.1])
+title('Propulsão vertical')
 subplot(4,1,4), plot(tempo,simData(:,28)), grid, ylabel('u_\psi'), ylim([-1.1 1.1])
+title('Controle de guinada (Yaw) direciona a frente do drone com a câmera ')
 xlabel('tempo [s]')
 
 figure('Name','Erro de posicao')
